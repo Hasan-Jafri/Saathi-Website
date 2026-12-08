@@ -3,11 +3,11 @@
     "details": [
       {
         "appIDs": [
-          "com.saathi.live"
+          "PY6TPTPA5V.com.saathi.live"
         ],
         "components": [
           { "/": "/ride/*" },
-          { "/": "/invite/*" },
+          { "/": "/waitlist/*" },
           { "/": "/register" },
           { "/": "/register/*" }
         ]
