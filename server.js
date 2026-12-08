@@ -10,6 +10,16 @@ app.use(express.static(publicDir));
 
 app.use(
   '/.well-known',
+  (req, res, next) => {
+    if (req.path === '/apple-app-site-association') {
+      res.type('application/json');
+    }
+    next();
+  }
+);
+
+app.use(
+  '/.well-known',
   express.static(
     path.join(__dirname, 'public', '.well-known'),
     {
