@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/">
+<script>
+(function () {
+  if (window.location.protocol === 'file:') return;
+  var p = window.location.pathname || '/';
+  var m = p.match(/^(.*\/public)(?:\/|$)/);
+  var b = document.createElement('base');
+  b.href = m ? (m[1] + '/') : '/';
+  document.head.appendChild(b);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saathi — Commute better. Together.</title>
 <style>
@@ -250,16 +259,15 @@ h1, h2, h3 {
 .hero .lead b.free { color: var(--teal); }
 .hero .lead b.split { color: var(--amber-dark); }
 .hero .stores { margin-top: 30px; }
-.hero-phone { margin: 48px auto 0; width: min(237px, 76vw); position: relative; }
+.hero-phone { margin: 48px auto 0; width: min(268px, 82vw); position: relative; }
 .hero-phone img {
-  width: 100%; border-radius: 38px; box-shadow: var(--shadow-phone);
-  image-rendering: -webkit-optimize-contrast;
-  filter: contrast(1.08) saturate(1.08) brightness(1.01);
+  width: 100%; height: auto;
+  filter: drop-shadow(0 28px 46px rgba(19,78,74,.28)) drop-shadow(0 10px 20px rgba(16,17,16,.12));
 }
 @media (min-width: 880px) {
   .hero { padding: 60px 0 110px; }
   .hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; }
-  .hero-phone { margin: 0; justify-self: center; width: 237px; }
+  .hero-phone { margin: 0; justify-self: center; width: 268px; }
 }
 
 /* problem — cost ladder */
@@ -361,10 +369,8 @@ h1, h2, h3 {
 .step p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 .step .shot { margin-top: 18px; }
 .step .shot img {
-  width: 100%; max-width: 200px; border-radius: 22px;
-  box-shadow: var(--shadow-md); margin: 0 auto;
-  image-rendering: -webkit-optimize-contrast;
-  filter: contrast(1.08) saturate(1.08) brightness(1.01);
+  width: 100%; max-width: 225px; height: auto; margin: 0 auto;
+  filter: drop-shadow(0 10px 22px rgba(16,17,16,.14));
 }
 
 /* trust */
@@ -499,7 +505,7 @@ h1, h2, h3 {
       </div>
     </div>
     <div class="hero-phone">
-      <img src="assets/351ad444-775f-469b-b1ac-c7c06478cbbb.png" alt="Saathi app — rides on your route">
+      <img src="./assets/Home.png" alt="Saathi app — rides on your route">
     </div>
   </div>
 </header>
@@ -601,19 +607,19 @@ h1, h2, h3 {
         <div class="sn">01</div>
         <h3>Post</h3>
         <p>Your route and time.</p>
-        <div class="shot"><img src="assets/759f2050-8b29-478b-89b2-6f6eae0bd55f.png" alt="Post your commute"></div>
+        <div class="shot"><img src="./assets/Post.png" alt="Post your commute"></div>
       </div>
       <div class="step reveal">
         <div class="sn">02</div>
         <h3>Match</h3>
         <p>Verified commuters, same route.</p>
-        <div class="shot"><img src="assets/f01a47c7-0498-4380-864c-10df70a169d3.png" alt="Get matched"></div>
+        <div class="shot"><img src="./assets/Apply.png" alt="Get matched"></div>
       </div>
       <div class="step reveal">
         <div class="sn">03</div>
         <h3>Ride</h3>
         <p>Live tracking on every trip.</p>
-        <div class="shot"><img src="assets/31ce34ec-b040-4111-91fb-1b6ec544ad4c.png" alt="Ride together"></div>
+        <div class="shot"><img src="./assets/Ride.png" alt="Ride together"></div>
       </div>
     </div>
   </div>
@@ -731,8 +737,8 @@ h1, h2, h3 {
 <script>
 /* ===== Saathi — interactions ===== */
 (function () {
-  if (window.location.pathname !== '/' && window.history && window.history.replaceState) {
-    window.history.replaceState(null, '', '/');
+  if (window.location.protocol !== 'file:' && !/\/public(\/|$)/.test(window.location.pathname) && window.location.pathname !== '/' && window.history && window.history.replaceState) {
+    try { window.history.replaceState(null, '', '/'); } catch (e) {}
   }
 
   // OS-aware "Get the app" button (iOS -> App Store, Android & default -> Google Play)
