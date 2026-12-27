@@ -190,29 +190,31 @@ h1, h2, h3 {
   background: color-mix(in srgb, #fff 92%, transparent);
 }
 .nav-inner {
-  display: flex; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
   padding: 13px 22px; max-width: 1080px; margin: 0 auto;
 }
-.brand { display: flex; align-items: center; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 8px; justify-self: start; }
 .brand svg { width: 26px; height: 26px; }
 .brand .word sup.tm { font-family: var(--sans, inherit); font-size: .4em; font-weight: 500; letter-spacing: 0; vertical-align: super; margin-left: 1px; }
 .brand .word {
   font-family: var(--display); font-size: 22px; font-weight: 600;
   color: var(--teal); letter-spacing: -.02em;
 }
-.nav-links { display: flex; align-items: center; gap: 22px; flex: 1; justify-content: center; }
+.nav-links { display: flex; align-items: center; gap: 22px; justify-content: center; justify-self: center; }
 .nav-links a { font-size: 14px; color: var(--muted); font-weight: 500; white-space: nowrap; transition: .15s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.active { color: var(--teal); font-weight: 600; }
-.nav-cta { margin-left: auto; }
+.nav-cta { justify-self: end; }
 @media (max-width: 760px) {
-  .nav-inner { flex-wrap: wrap; gap: 0; }
+  .nav-inner { display: flex; flex-wrap: wrap; gap: 0; }
   .brand { order: 1; } .nav-cta { order: 2; margin-left: auto; }
   .nav-links {
     order: 3; flex-basis: 100%; justify-content: flex-start; gap: 20px;
     overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     margin-top: 11px; padding: 10px 0 2px; border-top: 1px solid var(--border);
   }
+  .nav-links a:first-child { margin-left: auto; }
+  .nav-links a:last-child { margin-right: auto; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     font-family: var(--mono); font-size: 11.5px;
@@ -393,6 +395,38 @@ h1, h2, h3 {
 .tcard h3 { font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 .tcard p { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
+/* team */
+.founders { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 40px auto 0; max-width: 540px; }
+.founder { text-align: center; }
+.founder .founder-photo {
+  width: 100%; aspect-ratio: 4/5; display: block; object-fit: cover; object-position: center top;
+  border-radius: var(--r-lg); background: var(--bg-soft);
+}
+.founder-photo-placeholder {
+  width: 100%; aspect-ratio: 4/5; display: block; border-radius: var(--r-lg);
+  border: 1.5px dashed var(--border); background: var(--bg-soft);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+  color: var(--muted-2);
+}
+.founder-photo-placeholder svg { width: 32px; height: 32px; opacity: .5; }
+.founder-photo-placeholder span { font-size: 12px; font-family: var(--mono); letter-spacing: .06em; }
+.founder .fname { font-family: var(--display); font-size: 21px; font-weight: 600; margin-top: 16px; }
+.founder .frole { font-size: 13.5px; color: var(--teal-dark); font-weight: 600; margin-top: 2px; }
+.founder .flinkedin {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
+  font-size: 13px; font-weight: 600; color: #0A66C2;
+  padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px;
+  background: #fff; transition: .18s;
+}
+.founder .flinkedin svg { width: 15px; height: 15px; flex: none; }
+.founder .flinkedin:hover { border-color: #0A66C2; transform: translateY(-1px); }
+.founder .femail {
+  font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+  margin-top: 7px; display: inline-block;
+}
+.founder .femail:hover { color: var(--ink); }
+@media (max-width: 430px) { .founders { gap: 18px; } .founder .fname { font-size: 18px; } }
+
 /* footer */
 .foot { padding: 52px 0; border-top: 1px solid var(--border); background: var(--bg); }
 .foot .brand { margin-bottom: 18px; }
@@ -443,6 +477,7 @@ h1, h2, h3 {
       <a href="#problem">Problem</a>
       <a href="#solution">Solution</a>
       <a href="#model">Model</a>
+      <a href="#team">Team</a>
       <a href="#how">How</a>
     </nav>
     <div class="nav-cta">
